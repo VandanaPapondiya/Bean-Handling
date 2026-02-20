@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id="EmailNotificationBean" class="com.example.EMAILNotification"/>
+
+    <bean id="SMSNotificationBean" class="com.example.SMSNotification"/>
+
+    <!-- property definitions here -->
+    <bean id="UserNotificationBean1" class="com.example.UserNotification">
+        <constructor-arg ref="EmailNotificationBean"/>
+    </bean>
+
+    <bean id="UserNotificationBean2" class="com.example.UserNotification">
+        <constructor-arg ref="SMSNotificationBean"/>
+    </bean>
+
+</beans>
